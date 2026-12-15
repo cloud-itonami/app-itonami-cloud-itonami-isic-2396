@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2396
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.dimensionstoneplantoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2396")
+  (:iri-base "https://itonami.cloud/ns/dimension-stone-plant-operations#")
+
+  (class :dimension-stone-plant-operations/QuarriedBlock
+    (:extends [:kotoba/Resource])
+    (:implements [:dimension-stone-plant-operations/DomainGovernedArtifact])
+    (:primary-key :dimension-stone-plant-operations/blockId)
+    (:required [:dimension-stone-plant-operations/blockId :dimension-stone-plant-operations/stoneType :dimension-stone-plant-operations/blockWeightKg :dimension-stone-plant-operations/blockLengthMm :dimension-stone-plant-operations/blockWidthMm :dimension-stone-plant-operations/blockHeightMm :dimension-stone-plant-operations/quarryOrigin])
+    (:invariant "A QuarriedBlock must have a valid stoneType and all three dimensional measurements greater than zero before it can be linked to a Production")
+    (:meaning "governed-entry-point"))
+
+  (class :dimension-stone-plant-operations/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:dimension-stone-plant-operations/DomainGovernedArtifact])
+    (:primary-key :dimension-stone-plant-operations/batchId)
+    (:required [:dimension-stone-plant-operations/batchId :dimension-stone-plant-operations/productType :dimension-stone-plant-operations/batchWeightKg :dimension-stone-plant-operations/slabThicknessToleranceMm :dimension-stone-plant-operations/polishGlossLevel :dimension-stone-plant-operations/batchStatus :dimension-stone-plant-operations/logTimestamp :dimension-stone-plant-operations/blockId :dimension-stone-plant-operations/equipmentId])
+    (:invariant "A ProductionBatch transitions strictly through in-progress -> inspection-pending -> completed; no backward transition is permitted without a")
+    (:meaning "state-machine"))
+
+  (class :dimension-stone-plant-operations/FabricationEquipment
+    (:extends [:kotoba/Resource])
+    (:implements [:dimension-stone-plant-operations/DomainGovernedArtifact])
+    (:primary-key :dimension-stone-plant-operations/equipmentId)
+    (:required [:dimension-stone-plant-operations/equipmentId :dimension-stone-plant-operations/equipmentType :dimension-stone-plant-operations/operatingHours :dimension-stone-plant-operations/lastMaintenanceDate :dimension-stone-plant-operations/nextScheduledMaintenance :dimension-stone-plant-operations/maintenanceOverdue :dimension-stone-plant-operations/bladeWearPercent])
+    (:invariant "FabricationEquipment.maintenanceOverdue must be false before any ProductionBatch can be linked to that equipment; overdue status blocks new")
+    (:meaning "temporal-constraint"))
+
+  (class :dimension-stone-plant-operations/ShipmentOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:dimension-stone-plant-operations/DomainGovernedArtifact])
+    (:primary-key :dimension-stone-plant-operations/shipmentId)
+    (:required [:dimension-stone-plant-operations/shipmentId :dimension-stone-plant-operations/destinationRegion :dimension-stone-plant-operations/totalWeightKg :dimension-stone-plant-operations/pieceCount :dimension-stone-plant-operations/shippingStatus :dimension-stone-plant-operations/dispatchTimestamp :dimension-stone-plant-operations/qualityHoldFlag :dimension-stone-plant-operations/batchId])
+    (:invariant "A SafetyConcern with severityLevel >= 4 must have a linked AuditLedgerEntry with governorVerdict 'approved' before the associated Fabricatio")
+    (:meaning "severity-gate"))
+
+  (class :dimension-stone-plant-operations/SafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:dimension-stone-plant-operations/DomainGovernedArtifact])
+    (:primary-key :dimension-stone-plant-operations/concernId)
+    (:required [:dimension-stone-plant-operations/concernId :dimension-stone-plant-operations/concernCategory :dimension-stone-plant-operations/severityLevel :dimension-stone-plant-operations/reportedBy :dimension-stone-plant-operations/reportedTimestamp :dimension-stone-plant-operations/resolvedTimestamp :dimension-stone-plant-operations/isResolved :dimension-stone-plant-operations/equipmentId])
+    (:invariant "A ShipmentOrder with qualityHoldFlag true cannot transition shippingStatus to 'in-transit' until all linked ProductionBatches have batchStat")
+    (:meaning "release-gate"))
+
+  (class :dimension-stone-plant-operations/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:dimension-stone-plant-operations/DomainGovernedArtifact])
+    (:primary-key :dimension-stone-plant-operations/entryId)
+    (:required [:dimension-stone-plant-operations/entryId :dimension-stone-plant-operations/actionType :dimension-stone-plant-operations/actorIdentity :dimension-stone-plant-operations/governorVerdict :dimension-stone-plant-operations/entryTimestamp :dimension-stone-plant-operations/immutable :dimension-stone-plant-operations/batchId])
+    (:invariant "Once AuditLedgerEntry.immutable is true, no property on that entry may be modified; the ledger is strictly append-only.")
+    (:meaning "append-only-constraint"))
+
+  (relation :dimension-stone-plant-operations/blockProcessedIntoBatch
+    (:from :dimension-stone-plant-operations/QuarriedBlock)
+    (:to :dimension-stone-plant-operations/ProductionBatch)
+    (:foreign-key :dimension-stone-plant-operations/blockId))
+
+  (relation :dimension-stone-plant-operations/equipmentUsedInBatch
+    (:from :dimension-stone-plant-operations/FabricationEquipment)
+    (:to :dimension-stone-plant-operations/ProductionBatch)
+    (:foreign-key :dimension-stone-plant-operations/equipmentId))
+
+  (relation :dimension-stone-plant-operations/batchShippedViaOrder
+    (:from :dimension-stone-plant-operations/ProductionBatch)
+    (:to :dimension-stone-plant-operations/ShipmentOrder)
+    (:foreign-key :dimension-stone-plant-operations/batchId))
+
+  (relation :dimension-stone-plant-operations/safetyConcernRaisedOnEquipment
+    (:from :dimension-stone-plant-operations/FabricationEquipment)
+    (:to :dimension-stone-plant-operations/SafetyConcern)
+    (:foreign-key :dimension-stone-plant-operations/equipmentId))
+
+  (relation :dimension-stone-plant-operations/auditEntryForBatch
+    (:from :dimension-stone-plant-operations/ProductionBatch)
+    (:to :dimension-stone-plant-operations/AuditLedgerEntry)
+    (:foreign-key :dimension-stone-plant-operations/batchId))
+
+  (action :dimension-stone-plant-operations/log-production-batch
+    (:target :dimension-stone-plant-operations/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a production batch record with product-type, weight, slab-thickness-tolerance, and polish-gloss-level test results."))
+
+  (action :dimension-stone-plant-operations/schedule-equipment-maintenance
+    (:target :dimension-stone-plant-operations/FabricationEquipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set or update the next scheduled maintenance date for a sawing-line or polishing-line piece of equipment."))
+
+  (action :dimension-stone-plant-operations/flag-safety-concern
+    (:target :dimension-stone-plant-operations/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a new safety concern against plant operations or equipment, assigning category and severity."))
+
+  (action :dimension-stone-plant-operations/coordinate-outbound-shipment
+    (:target :dimension-stone-plant-operations/ShipmentOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update an outbound dimension-stone shipment order linking finished batches to a destination."))
+
+  (action :dimension-stone-plant-operations/append-audit-ledger-entry
+    (:target :dimension-stone-plant-operations/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable entry to the append-only audit ledger recording a governed action and its governor verdict."))
+
+  (action :dimension-stone-plant-operations/register-quarried-block
+    (:target :dimension-stone-plant-operations/QuarriedBlock)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a newly received quarried block with stone type, dimensions, weight, and quarry origin."))
+
+)
