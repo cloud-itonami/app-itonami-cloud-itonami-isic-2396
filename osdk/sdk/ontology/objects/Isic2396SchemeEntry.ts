@@ -1,10 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { QuarriedBlock } from './QuarriedBlock.js';
-import type { FabricationEquipment } from './FabricationEquipment.js';
-import type { ShipmentOrder } from './ShipmentOrder.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic2396ConceptNode } from './Isic2396ConceptNode.js';
+import type { Isic2396Receipt } from './Isic2396Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,56 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionBatch {
+export namespace Isic2396SchemeEntry {
   export type PropertyKeys =
-    | 'batchId'
-    | 'batchStatus'
-    | 'batchWeightKg'
-    | 'blockId'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
-    | 'equipmentId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'logTimestamp'
-    | 'polishGlossLevel'
-    | 'productType'
-    | 'slabThicknessToleranceMm'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly batchesProcessed: $SingleLinkAccessor<FabricationEquipment>;
-    readonly producedBatches: $SingleLinkAccessor<QuarriedBlock>;
-    readonly sourceBatches: ShipmentOrder.ObjectSet;
-    readonly sourceBatchesViaAuditEntryForBatch: AuditLedgerEntry.ObjectSet;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic2396ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic2396Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly batchId: $PropType['string'];
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchWeightKg'
+     *   display name: 'CodebookDigest'
      */
-    readonly batchWeightKg: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BlockId'
-     */
-    readonly blockId: $PropType['string'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,12 +76,6 @@ export namespace ProductionBatch {
     /**
      *   property status: active
      *
-     *   display name: 'EquipmentId'
-     */
-    readonly equipmentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -101,27 +88,33 @@ export namespace ProductionBatch {
     /**
      *   property status: active
      *
-     *   display name: 'LogTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly logTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolishGlossLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly polishGlossLevel: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductType'
+     *   display name: 'RevisionLabel'
      */
-    readonly productType: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlabThicknessToleranceMm'
+     *   display name: 'SchemeCode'
      */
-    readonly slabThicknessToleranceMm: $PropType['double'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -137,35 +130,35 @@ export namespace ProductionBatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionBatch, ProductionBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2396SchemeEntry, Isic2396SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionBatch.Props = keyof ProductionBatch.Props,
-  > = $Osdk.Instance<ProductionBatch, OPTIONS, K>;
+    K extends keyof Isic2396SchemeEntry.Props = keyof Isic2396SchemeEntry.Props,
+  > = $Osdk.Instance<Isic2396SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionBatch.Props = keyof ProductionBatch.Props,
+    K extends keyof Isic2396SchemeEntry.Props = keyof Isic2396SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionBatch extends $ObjectTypeDefinition {
+export interface Isic2396SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionBatch';
-  primaryKeyApiName: 'batchId';
+  apiName: 'Isic2396SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionBatch.ObjectSet;
-    props: ProductionBatch.Props;
-    linksType: ProductionBatch.Links;
-    strictProps: ProductionBatch.StrictProps;
-    requiredProps: 'batchId';
-    apiName: 'ProductionBatch';
-    description: 'A logged batch of dimension-stone products moving through the fabrication line, tracking product type, weight, slab-thickness tolerance, and polish-gloss-level test results.';
-    displayName: 'Production Batch';
+    objectSet: Isic2396SchemeEntry.ObjectSet;
+    props: Isic2396SchemeEntry.Props;
+    linksType: Isic2396SchemeEntry.Links;
+    strictProps: Isic2396SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic2396SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-2396).';
+    displayName: 'ISIC-2396 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -173,45 +166,39 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batchesProcessed: $ObjectMetadata.Link<FabricationEquipment, false>;
-      producedBatches: $ObjectMetadata.Link<QuarriedBlock, false>;
-      sourceBatches: $ObjectMetadata.Link<ShipmentOrder, true>;
-      sourceBatchesViaAuditEntryForBatch: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic2396ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic2396Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalParentScheme'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      batchStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchWeightKg'
+       *   display name: 'CodebookDigest'
        */
-      batchWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BlockId'
-       */
-      blockId: $PropertyDef<'string', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,12 +214,6 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EquipmentId'
-       */
-      equipmentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -245,27 +226,33 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LogTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      logTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolishGlossLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      polishGlossLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductType'
+       *   display name: 'RevisionLabel'
        */
-      productType: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlabThicknessToleranceMm'
+       *   display name: 'SchemeCode'
        */
-      slabThicknessToleranceMm: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -279,21 +266,21 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionBatch';
+    rid: 'ri.Isic2396SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionBatch = {
+export const Isic2396SchemeEntry = {
   type: 'object',
-  apiName: 'ProductionBatch',
+  apiName: 'Isic2396SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionBatch',
+    rid: 'ri.Isic2396SchemeEntry',
   },
-} satisfies ProductionBatch & { internalDoNotUseMetadata: { rid: string } } as ProductionBatch;
+} satisfies Isic2396SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic2396SchemeEntry;

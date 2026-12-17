@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-2396" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-239-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.dimensionstoneplantoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic2396" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic2396" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Dimension Stone Plant Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 2396 dimension-stone fabrication plant operations covering quarried-block intake, sawing, polishing, edge-profiling, inspection, and shipment coordination." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/dimension-stone-plant-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-2396 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-2396: cloud-itonami-isic-2396: Cutting, shaping and finishing of stone" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic2396ToRepositoryAnchor",
+    "fromObject": "Isic2396SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic2396ToCanonicalParent",
+    "fromObject": "Isic2396SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 10 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-2396-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "QuarriedBlock": "blockId",
-  "ProductionBatch": "batchId",
-  "FabricationEquipment": "equipmentId",
-  "ShipmentOrder": "shipmentId",
-  "SafetyConcern": "concernId",
-  "AuditLedgerEntry": "entryId"
+  "Isic2396SchemeEntry": "schemeEntryId",
+  "Isic2396ConceptNode": "conceptNodeId",
+  "Isic2396CrosswalkEdge": "crosswalkEdgeId",
+  "Isic2396Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-production-batch": {
-    "objectType": "ProductionBatch",
-    "primaryKey": "batchId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic2396SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "schedule-equipment-maintenance": {
-    "objectType": "FabricationEquipment",
-    "primaryKey": "equipmentId"
+  "register-concept-node": {
+    "objectType": "Isic2396ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "flag-safety-concern": {
-    "objectType": "SafetyConcern",
-    "primaryKey": "concernId"
-  },
-  "coordinate-outbound-shipment": {
-    "objectType": "ShipmentOrder",
-    "primaryKey": "shipmentId"
-  },
-  "append-audit-ledger-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entryId"
-  },
-  "register-quarried-block": {
-    "objectType": "QuarriedBlock",
-    "primaryKey": "blockId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic2396CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
