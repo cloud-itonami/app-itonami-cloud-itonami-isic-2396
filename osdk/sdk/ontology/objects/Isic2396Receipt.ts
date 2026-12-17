@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FabricationEquipment } from './FabricationEquipment.js';
+import type { Isic2396SchemeEntry } from './Isic2396SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,40 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SafetyConcern {
+export namespace Isic2396Receipt {
   export type PropertyKeys =
-    | 'concernCategory'
-    | 'concernId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'equipmentId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'reportedBy'
-    | 'reportedTimestamp'
-    | 'resolvedTimestamp'
-    | 'severityLevel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly concernedEquipment: $SingleLinkAccessor<FabricationEquipment>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2396SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConcernCategory'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly concernCategory: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConcernId'
-     */
-    readonly concernId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +58,6 @@ export namespace SafetyConcern {
     /**
      *   property status: active
      *
-     *   display name: 'EquipmentId'
-     */
-    readonly equipmentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,33 +70,39 @@ export namespace SafetyConcern {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportedBy'
+     *   display name: 'ReceiptId'
      */
-    readonly reportedBy: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ReportedTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reportedTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolvedTimestamp'
+     *   display name: 'RootCid'
      */
-    readonly resolvedTimestamp: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'SchemeEntryId'
      */
-    readonly severityLevel: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,38 +115,44 @@ export namespace SafetyConcern {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SafetyConcern, SafetyConcern.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2396Receipt, Isic2396Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyConcern.Props = keyof SafetyConcern.Props,
-  > = $Osdk.Instance<SafetyConcern, OPTIONS, K>;
+    K extends keyof Isic2396Receipt.Props = keyof Isic2396Receipt.Props,
+  > = $Osdk.Instance<Isic2396Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyConcern.Props = keyof SafetyConcern.Props,
+    K extends keyof Isic2396Receipt.Props = keyof Isic2396Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SafetyConcern extends $ObjectTypeDefinition {
+export interface Isic2396Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SafetyConcern';
-  primaryKeyApiName: 'concernId';
+  apiName: 'Isic2396Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SafetyConcern.ObjectSet;
-    props: SafetyConcern.Props;
-    linksType: SafetyConcern.Links;
-    strictProps: SafetyConcern.StrictProps;
-    requiredProps: 'concernId';
-    apiName: 'SafetyConcern';
-    description: 'A flagged safety issue raised during plant operations, tracked from identification through resolution.';
-    displayName: 'Safety Concern';
+    objectSet: Isic2396Receipt.ObjectSet;
+    props: Isic2396Receipt.Props;
+    linksType: Isic2396Receipt.Links;
+    strictProps: Isic2396Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2396Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2396.';
+    displayName: 'ISIC-2396 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,30 +160,24 @@ export interface SafetyConcern extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      concernedEquipment: $ObjectMetadata.Link<FabricationEquipment, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic2396SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'concernId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConcernCategory'
+       *   display name: 'CanonicalTargetId'
        */
-      concernCategory: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConcernId'
-       */
-      concernId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,12 +193,6 @@ export interface SafetyConcern extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EquipmentId'
-       */
-      equipmentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -217,33 +205,39 @@ export interface SafetyConcern extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'OntologyVerificationState'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportedBy'
+       *   display name: 'ReceiptId'
        */
-      reportedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportedTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      reportedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolvedTimestamp'
+       *   display name: 'RootCid'
        */
-      resolvedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'SchemeEntryId'
        */
-      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,22 +250,28 @@ export interface SafetyConcern extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SafetyConcern';
+    rid: 'ri.Isic2396Receipt';
     status: 'ACTIVE';
-    titleProperty: 'concernId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SafetyConcern = {
+export const Isic2396Receipt = {
   type: 'object',
-  apiName: 'SafetyConcern',
+  apiName: 'Isic2396Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'concernId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SafetyConcern',
+    rid: 'ri.Isic2396Receipt',
   },
-} satisfies SafetyConcern & { internalDoNotUseMetadata: { rid: string } } as SafetyConcern;
+} satisfies Isic2396Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2396Receipt;
